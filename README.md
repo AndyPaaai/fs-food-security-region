@@ -1,6 +1,6 @@
 # Food Security and Global Health Region Analysis
 
-This repository contains the datasets and R code necessary to analyze the relationship between food-security-related scientific publication activity and various food security indicators across World Health Organization (WHO) regions from 2000 to 2025. 
+This repository contains the R scripts, statistical model outputs, and supplementary tables associated with the analysis of food security-related scientific publication activity and population nutritional indicators across World Health Organization (WHO) regions from 2000 to 2025.
 
 The analysis aims to evaluate patterns of alignment between scientific production (knowledge-generation capacity) and population-level indicators across three domains: **Food Insecurity and Hunger**, **Dietary Patterns and Intake**, and **Micronutrient and Specific Deficiencies**.
 
@@ -8,28 +8,38 @@ The analysis aims to evaluate patterns of alignment between scientific productio
 
 The project is divided into two main directories:
 
-### 1. data/ (Datasets)
-Contains the raw and processed Excel files for each step of the analysis:
+### 1. `supplementary_material/` (Supplementary Materials & Tables)
+Contains the complete model output spreadsheets (**Supplementary Material 1–3**) and the revision summary tables (**Supplementary Tables S1–S3**) referenced in the manuscript:
 
-* `data.xlsx`: The original raw database containing bibliometric variables and all global indicators (health, economy, agriculture, etc.) at the publication/country level.
-* `step_1_region_global_health.xlsx`: Aggregated results for Step 1. Contains the output of region-specific simple regression models evaluating the associations between publications and indicators across different WHO regions.
-* `step_2_region_global_health.xlsx`: Aggregated results for Step 2. Contains the output of Hierarchical Mixed-Effects Models, where "WHO region" is used as a random intercept to capture regional variance and temporal structures.
-* `step_3_region_global_health.xlsx`: Aggregated results for Step 3. Includes interactions and mixed-effects moderator screening (e.g., conditional slopes at the 25th and 75th percentiles of moderators like health researcher density or R&D expenditure) to understand how the effect of food security publications changes based on structural contextual factors.
+| File | Manuscript Reference | Format | Contents |
+|---|---|---|---|
+| `Supplementary_Material_1.xlsx` | Supplementary Material 1 | Excel (138 rows) | Complete **Step 1** region-specific regression outputs across the six WHO regions (138 planned region–indicator combinations; 134 estimable models, 4 non-estimable). Includes raw and interpretable estimates, robust SEs, nominal 95% CIs, raw *p*-values, and model families (`Linear Gaussian`, `Quasi-binomial`, `Poisson`). |
+| `Supplementary_Material_2.xlsx` | Supplementary Material 2 | Excel (23 rows) | Complete **Step 2** hierarchical mixed-effects model outputs across WHO regions incorporating calendar year and regional random intercepts and slopes (23 planned indicators; 20 finite models, 3 non-estimable), including convergence flags and full diagnostic warning messages. |
+| `Supplementary_Material_3.xlsx` | Supplementary Material 3 | Excel (989 rows) | Complete **Step 3** exploratory mixed-effects moderator interaction screening across 23 indicators and 43 candidate moderators (989 planned combinations; 849 finite tests), including interaction coefficients, conditional slopes at the 25th and 75th moderator percentiles (P25/P75), nominal 95% CIs, and fit notes. |
+| `Supplementary_Table_S1.csv` | Supplementary Table S1 | CSV (23 rows) | **Indicator inventory**: exact original indicator labels, provisional definitions/units/source status, country counts and within-country variability in the recovered workbook, and original regional/pooled model-row counts across WHO regions (Africa, Americas, Eastern Mediterranean, Europe, South-East Asia, Western Pacific; pooled *n*). |
+| `Supplementary_Table_S2.csv` | Supplementary Table S2 | CSV (3 rows) | **Analytical steps and correction families**: descriptive overview of Steps 1–3, planned vs. finite test counts, model/correction method (Holm / Benjamini–Hochberg), original discoveries (20 / 1 / 131), revised finite-family discoveries (28 / 1 / 122), and all-planned-family sensitivity discoveries (28 / 1 / 115). |
+| `Supplementary_Table_S3.csv` | Supplementary Table S3 | CSV (122 rows) | **Significant moderator interactions**: all 122 exploratory interaction tests meeting recalculated BH *p* < 0.05 among the 849 finite tests, sorted by adjusted *p*-value, with raw interaction coefficients (fitted link scale, per 1 publication and 1 moderator unit), raw and BH-adjusted *p*-values, and exact source row numbers (`Row`, including header) linking back to `Supplementary_Material_3.xlsx`. |
 
-### 2. src/ (Source Code)
+> **Notes on Supplementary Materials and Tables:**
+> * `Supplementary_Material_1.xlsx`–`Supplementary_Material_3.xlsx` preserve the original full model outputs as generated by the analytical workflow. Post-review recalculated multiplicity adjustments (Holm across the 134 finite regional tests in Step 1 and 20 finite hierarchical tests in Step 2; Benjamini–Hochberg across the 849 finite interaction tests in Step 3) are summarized in `Supplementary_Table_S2.csv` and applied directly in `src/R Plots.R`.
+> * In `Supplementary_Table_S1.csv`, all indicators correspond to the 2000–2025 publication-year panel (not independently observed annual series); country-level values are fixed across represented years except for the three dietary variables, and original source-year labels are not necessarily the latest available time-series years.
+> * In `Supplementary_Table_S2.csv`, non-estimable tests were treated as non-rejections (*p* = 1) solely for the all-planned-family sensitivity calculation; the revised primary reporting convention uses finite tests.
+> * In `Supplementary_Table_S3.csv`, nominal 95% confidence intervals are preserved in `Supplementary_Material_3.xlsx`; no models were refitted.
+
+### 2. `src/` (Source Code)
 Contains the R scripts that execute data cleaning, statistical analysis, and visualization:
 
 * `Main Analysis.R`: The core analytical engine.
-  * Data Cleaning: Depurates the raw database (`data.xlsx`), handling indicators from sources like the World Bank, WHO Global Health Observatory, and Our World in Data. Converts text to numeric values, removes commas, parses percentages into proportions, and handles country-to-WHO-region mapping.
-  * Aggregation: Groups data at the WHO region-year level and calculates population-weighted averages (`Population in year`), ensuring indicators reflect population exposure rather than unweighted averages.
+  * Data Cleaning: Depurates the raw publication-linked database (`data.xlsx`, not distributed in this repository), handling indicators from sources like the World Bank, WHO Global Health Observatory, and Our World in Data. Converts text to numeric values, removes commas, parses percentages into proportions, and handles country-to-WHO-region mapping.
+  * Aggregation: Groups data at the WHO region-year level and calculates population-weighted averages (`Population in year`).
   * Pre-analysis: Categorizes 23 indicators into their thematic domains and establishes candidate moderators (e.g., health system, socioeconomic development).
-  * Statistical Modeling: Implements an automated model selection framework based on the empirical distribution (Poisson for count-type, Quasi-binomial/GLMM Beta for proportions, Gaussian/log-Gaussian for continuous). Executes the regressions for steps 1, 2, and 3.
+  * Statistical Modeling: Implements an automated model selection framework based on the empirical distribution (Poisson/Negative Binomial for count-type, Quasi-binomial/GLMM Beta for proportions, Gaussian/log-Gaussian for continuous). Executes the regressions for Steps 1, 2, and 3.
 
 * `R Plots.R`: The visualization and post-processing script.
-  * Takes the processed output from the regressions (`step_1`, `step_2`, `step_3`) and applies a standardized mathematical scaling factor (see the Scaling Methodology section below).
-  * Generates Figure 1 (Heatmap depicting the direction, magnitude, and significance of regional associations across 23 indicators and six WHO regions).
-  * Generates Figure 2 (Forest Plot depicting coefficients, IRRs, and ORs with their respective confidence intervals under mixed-effects models).
-  * Exports high-resolution visualizations (`.png`, `.pdf`, `.svg`).
+  * Reads `Supplementary_Material_1.xlsx` and `Supplementary_Material_2.xlsx` from `supplementary_material/`, recalculates Holm-adjusted *p*-values across the finite model families (134 regional models in Step 1; 20 hierarchical models in Step 2), and applies the standardized +100 publications scaling factor (see the Scaling Methodology section below).
+  * Generates Figure 1 (Heatmap depicting direction, rank-normalized magnitude, model family, and revised Holm-adjusted significance across 23 indicators and six WHO regions, with non-estimable cells left blank).
+  * Generates Figure 2 (Forest Plot depicting coefficients and ORs with their respective confidence intervals under mixed-effects models).
+  * Exports high-resolution visualizations (`.pdf`, `.svg`, `.png`).
 
 ---
 
@@ -55,6 +65,6 @@ This scaling is implemented as follows:
 ## Usage
 
 1. Clone this repository to your local machine.
-2. Ensure you have installed the required R packages (e.g., `dplyr`, `ggplot2`, `readxl`, `lme4`, `glmmTMB`, `MASS`, `lmtest`, `sandwich`).
-3. Execute `src/Main Analysis.R` to regenerate all regression models from the raw data.
-4. Execute `src/R Plots.R` to apply the +100 publications scaling and generate publication-ready visualizations.
+2. Ensure you have installed the required R packages (e.g., `dplyr`, `ggplot2`, `readxl`, `scales`, `gridExtra`, `lme4`, `glmmTMB`, `MASS`, `lmtest`, `sandwich`).
+3. Execute `src/R Plots.R` (from the `src/` directory) to recalculate finite-family Holm-adjusted *p*-values, apply the +100 publications scaling, and regenerate Figures 1 and 2 directly from `supplementary_material/Supplementary_Material_1.xlsx` and `Supplementary_Material_2.xlsx`.
+4. `src/Main Analysis.R` documents the original data-cleaning and regression-modeling workflow; running it from scratch requires the raw publication-linked workbook (`data.xlsx`), which is not included in this repository.

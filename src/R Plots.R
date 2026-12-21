@@ -13,8 +13,8 @@ library(gridExtra)
 # 1. READ DATA
 # ==========================================================================
 
-step_1 <- read_excel("../step_1_region_food_security.xlsx")
-step_2 <- read_excel("../step_2_region_food_security.xlsx")
+step_1 <- read_excel("../supplementary_material/Supplementary_Material_1.xlsx")
+step_2 <- read_excel("../supplementary_material/Supplementary_Material_2.xlsx")
 
 # ==========================================================================
 # 2. HELPER FUNCTIONS FOR CLEANING
@@ -201,11 +201,15 @@ sep_y2  <- n_micro + 0.5
 # Figure 1: Heatmap — Regional Associations (Step 1)
 # =============================================================================
 
-# Filter to only indicators in indicator_order (excludes "Dietary composition")
-step_1 <- step_1 %>% filter(indicator_label %in% indicator_order)
-
+# Filter to the 23 indicators and retain finite estimable models (134 of 138;
+# the 4 non-estimable region-indicator pairs render as blank white cells).
+# Recalculate Holm-adjusted p-values across the 134 finite tests to match
+# the revised manuscript (28 significant associations at Holm p < 0.05).
 step_1 <- step_1 %>%
+  filter(indicator_label %in% indicator_order) %>%
+  filter(is.finite(estimate_raw), is.finite(p_value)) %>%
   mutate(
+    p_value_adj_holm_revised = p.adjust(p_value, method = "holm"),
     effect_direction = case_when(
       effect_unit == "\u03b2" & estimate_scaled > 0 ~ "Positive",
       effect_unit == "\u03b2" & estimate_scaled < 0 ~ "Negative",
@@ -214,9 +218,9 @@ step_1 <- step_1 %>%
       TRUE ~ "Null"
     ),
     sig_label = case_when(
-      p_value_adj_holm < 0.001 ~ "***",
-      p_value_adj_holm < 0.01  ~ "**",
-      p_value_adj_holm < 0.05  ~ "*",
+      p_value_adj_holm_revised < 0.001 ~ "***",
+      p_value_adj_holm_revised < 0.01  ~ "**",
+      p_value_adj_holm_revised < 0.05  ~ "*",
       TRUE ~ ""
     )
   )
@@ -252,121 +256,107 @@ step_1 <- step_1 %>%
 theme_pub <- theme_minimal(base_size = 13) +
   theme(
     text = element_text(family = "sans", color = "grey10"),
-    plot.title = element_text(size = 15, face = "bold", hjust = 0,
-                              margin = margin(b = 4)),
-    plot.subtitle = element_text(size = 11, color = "grey30", hjust = 0,
-                                 margin = margin(b = 10)),
-    plot.caption = element_text(size = 8.5, color = "grey50", hjust = 0,
-                                lineheight = 1.3, margin = margin(t = 12)),
-    axis.text.x = element_text(size = 11, face = "bold", color = "grey20",
-                               lineheight = 0.9),
-    axis.text.y = element_text(size = 10, color = "grey20"),
+    axis.text.x = element_text(size = 12, face = "bold", color = "grey15",
+                               lineheight = 0.95, margin = margin(b = 6)),
+    axis.text.y = element_text(size = 11, color = "grey15", margin = margin(r = 6)),
     axis.title = element_blank(),
     panel.grid = element_blank(),
-    panel.border = element_rect(color = "grey70", fill = NA, linewidth = 0.4),
+    panel.background = element_rect(fill = "white", color = NA),
+    panel.border = element_rect(color = "grey70", fill = NA, linewidth = 0.6),
     legend.position = "bottom",
-    legend.title = element_text(size = 10, face = "bold"),
-    legend.text = element_text(size = 9),
-    legend.key.height = unit(0.4, "cm"),
+    legend.title = element_text(size = 12, face = "bold", margin = margin(b = 5)),
+    legend.text = element_text(size = 10.5, color = "grey15", lineheight = 1.05),
+    legend.key.height = unit(0.45, "cm"),
     legend.key.width = unit(1.4, "cm"),
-    legend.margin = margin(t = 5),
-    plot.margin = margin(t = 10, r = 180, b = 10, l = 10)
+    legend.margin = margin(t = 12),
+    plot.margin = margin(t = 14, r = 95, b = 14, l = 14)
   )
 
 p1 <- ggplot(step_1, aes(x = region_clean, y = indicator_label)) +
-  geom_tile(aes(fill = signed_norm), color = "white", linewidth = 0.6) +
-  geom_text(aes(label = sig_label), size = 5, fontface = "bold",
-            color = "grey10", vjust = 0.1) +
-  geom_text(aes(label = model_abbrev), size = 2.5, color = "black",
-            vjust = 1.9, fontface = "italic") +
+  geom_tile(aes(fill = signed_norm), color = "white", linewidth = 0.8) +
+  geom_text(aes(label = sig_label), size = 5.8, fontface = "bold",
+            color = "grey10", vjust = 0.22) +
+  geom_text(aes(label = model_abbrev), size = 3.0, color = "black",
+            vjust = 1.85, fontface = "italic") +
   scale_fill_gradientn(
     colors = c("#a50f15", "#cb181d", "#ef6548", "#fc9272", "#fee0d2",
                "#f7f7f7",
                "#deebf7", "#9ecae1", "#6baed6", "#3182bd", "#08519c"),
     values = rescale(c(-1, -0.8, -0.5, -0.3, -0.1, 0, 0.1, 0.3, 0.5, 0.8, 1)),
     limits = c(-1, 1),
-    na.value = "grey90",
+    na.value = "white",
     name = "Effect direction & relative magnitude",
     breaks = c(-0.75, -0.25, 0, 0.25, 0.75),
     labels = c("Higher\nnegative", "Lower\nnegative", "Near\nzero", "Lower\npositive", "Higher\npositive"),
     guide = guide_colorbar(
-      title.position = "top", title.hjust = 0.5, barwidth = 14, barheight = 0.5,
-      frame.colour = "grey50", ticks.colour = "grey50"
+      title.position = "top", title.hjust = 0.5, barwidth = 21, barheight = 0.65,
+      frame.colour = "grey45", ticks.colour = "grey45"
     )
   ) +
-  # Separator lines between categories
+  # Solid separator lines between indicator domains
   geom_hline(yintercept = sep_y1, linewidth = 1.2, color = "grey30") +
-  geom_hline(yintercept = sep_y2, linewidth = 0.8, color = "grey50", linetype = "dashed") +
-  # Right-side bracket: Food Insecurity & Hunger
-  annotate("segment", x = 7.4, xend = 7.4,
+  geom_hline(yintercept = sep_y2, linewidth = 1.2, color = "grey30") +
+  # Right-side bracket: Food insecurity and hunger
+  annotate("segment", x = 6.74, xend = 6.74,
            y = n_micro + n_diet + 1 - 0.4,
            yend = n_micro + n_diet + n_food + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = n_micro + n_diet + 1 - 0.4,
            yend = n_micro + n_diet + 1 - 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = n_micro + n_diet + n_food + 0.4,
            yend = n_micro + n_diet + n_food + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("text", x = 7.85,
+           color = "grey30", linewidth = 0.65) +
+  annotate("text", x = 6.97,
            y = n_micro + n_diet + n_food / 2 + 0.5,
            label = "Food insecurity\nand hunger",
-           size = 3.2, fontface = "bold.italic", color = "grey25",
-           hjust = 0.5, lineheight = 0.9, angle = 270) +
-  # Right-side bracket: Dietary Patterns & Intake
-  annotate("segment", x = 7.4, xend = 7.4,
+           size = 3.6, fontface = "bold.italic", color = "grey20",
+           hjust = 0.5, lineheight = 0.95, angle = 270) +
+  # Right-side bracket: Dietary patterns and intake
+  annotate("segment", x = 6.74, xend = 6.74,
            y = n_micro + 1 - 0.4,
            yend = n_micro + n_diet + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = n_micro + 1 - 0.4,
            yend = n_micro + 1 - 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = n_micro + n_diet + 0.4,
            yend = n_micro + n_diet + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("text", x = 7.85,
+           color = "grey30", linewidth = 0.65) +
+  annotate("text", x = 6.97,
            y = n_micro + n_diet / 2 + 0.5,
            label = "Dietary patterns\nand intake",
-           size = 3.2, fontface = "bold.italic", color = "grey25",
-           hjust = 0.5, lineheight = 0.9, angle = 270) +
-  # Right-side bracket: Micronutrient Deficiencies
-  annotate("segment", x = 7.4, xend = 7.4,
+           size = 3.6, fontface = "bold.italic", color = "grey20",
+           hjust = 0.5, lineheight = 0.95, angle = 270) +
+  # Right-side bracket: Micronutrient and specific deficiencies
+  annotate("segment", x = 6.74, xend = 6.74,
            y = 0.6,
            yend = n_micro + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = 0.6, yend = 0.6,
-           color = "grey30", linewidth = 0.6) +
-  annotate("segment", x = 7.2, xend = 7.4,
+           color = "grey30", linewidth = 0.65) +
+  annotate("segment", x = 6.54, xend = 6.74,
            y = n_micro + 0.4,
            yend = n_micro + 0.4,
-           color = "grey30", linewidth = 0.6) +
-  annotate("text", x = 7.85,
+           color = "grey30", linewidth = 0.65) +
+  annotate("text", x = 6.97,
            y = n_micro / 2 + 0.5,
            label = "Micronutrient and\nspecific deficiencies",
-           size = 3.2, fontface = "bold.italic", color = "grey25",
-           hjust = 0.5, lineheight = 0.9, angle = 270) +
-  scale_x_discrete(expand = c(0, 0), position = "top") +
-  scale_y_discrete(expand = c(0, 0)) +
+           size = 3.6, fontface = "bold.italic", color = "grey20",
+           hjust = 0.5, lineheight = 0.95, angle = 270) +
+  scale_x_discrete(expand = c(0, 0), position = "top", drop = FALSE) +
+  scale_y_discrete(expand = c(0, 0), drop = FALSE) +
   coord_cartesian(clip = "off", xlim = c(0.5, 6.5)) +
-  labs(
-    title = "Regional Associations Between Food Security Publications and Food Security Indicators",
-    subtitle = "Step 1 regression analysis across WHO regions | Scaled per +100 publications",
-    caption = paste0(
-      "Significance: *** p < 0.001;  ** p < 0.01;  * p < 0.05 (Holm-adjusted p-values only)\n",
-      "Model types: LG = Linear Gaussian;  QB = Quasi-binomial;  P = Poisson\n",
-      "Color: Blue = positive association, Red = negative association  |  ",
-      "Intensity: rank-normalized relative magnitude within each effect-unit type (\u03b2, IRR, OR)"
-    )
-  ) +
   theme_pub
 
 ggsave("Figure_1_heatmap_food_security.pdf", p1, width = 14, height = 14, bg = "white")
 ggsave("Figure_1_heatmap_food_security.svg", p1, width = 14, height = 14, bg = "white")
+ggsave("Figure_1_heatmap_food_security.png", p1, width = 14, height = 14, dpi = 300, bg = "white")
 
 cat("Figure 1 (Heatmap) saved successfully.\n")
 
@@ -374,18 +364,19 @@ cat("Figure 1 (Heatmap) saved successfully.\n")
 # Figure 2: Forest Plot — Mixed-Effects Model Results (Step 2)
 # =============================================================================
 
-# Filter to only indicators in indicator_order
-step_2 <- step_2 %>% filter(indicator_label %in% indicator_order)
-
+# Filter to only indicators in indicator_order and recalculate Holm-adjusted
+# p-values across the 20 finite mixed-effects models to match the revision.
 step_2 <- step_2 %>%
+  filter(indicator_label %in% indicator_order) %>%
   mutate(
+    p_adj_holm_revised = p.adjust(p_value, method = "holm"),
     sig_label = case_when(
-      p_adj_holm < 0.001 ~ "***",
-      p_adj_holm < 0.01  ~ "**",
-      p_adj_holm < 0.05  ~ "*",
+      p_adj_holm_revised < 0.001 ~ "***",
+      p_adj_holm_revised < 0.01  ~ "**",
+      p_adj_holm_revised < 0.05  ~ "*",
       TRUE ~ ""
     ),
-    is_significant = p_adj_holm < 0.05,
+    is_significant = p_adj_holm_revised < 0.05,
     plot_estimate = estimate_scaled,
     plot_ci_low = ci_low_scaled,
     plot_ci_high = ci_high_scaled,

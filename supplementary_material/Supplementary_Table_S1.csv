@@ -1,0 +1,24 @@
+﻿Original indicator label,Definition / unit / source status,Countries in recovered file,Regional n; pooled n
+Malnutrition: Share of children who are stunted,Under-five height-for-age below -2 SD (%); specific source/version and actual years unverified.,124 (fixed),26/26/25/26/26/26; 155
+"Malnutrition: Share of children who are underweight, 2024",Under-five weight-for-age below -2 SD (%); specific source/version and actual years unverified.,104 (fixed),26/26/25/26/26/26; 155
+Share of people who are undernourished,Undernourishment prevalence (%); specific source/version and actual years unverified.,109 (fixed),26/26/0/26/26/26; 130
+Number of people who are undernourished,"Undernourished persons, confirm multiplier; specific source/version and actual years unverified.",62 (fixed),26/26/0/0/26/26; 104
+"Death rate from malnutrition, 2021","Deaths, confirm denominator and standardization; specific source/version and actual years unverified.",127 (fixed),26/26/25/26/26/26; 155
+"Global Hunger Index, 2021","Composite score, confirm edition and reference periods; specific source/version and actual years unverified.",89 (fixed),26/26/25/24/26/26; 153
+"Inequality in per capita calorie intake, 2020","Calorie intake dispersion, confirm statistic; specific source/version and actual years unverified.",124 (fixed),26/26/25/26/26/26; 155
+"Number of people who are moderately or severely food insecure, 2022","Moderate or severe insecurity, confirm multiplier; specific source/version and actual years unverified.",112 (fixed),26/26/25/26/26/26; 155
+"Number of people who are severely food insecure, 2022","Severe insecurity, confirm multiplier; specific source/version and actual years unverified.",110 (fixed),26/26/25/26/26/26; 155
+"Share of population with moderate or severe food insecurity, 2022",Moderate or severe insecurity prevalence (%); specific source/version and actual years unverified.,112 (fixed),26/26/25/26/26/26; 155
+"Share of population with severe food insecurity, 2022",Severe insecurity prevalence (%); specific source/version and actual years unverified.,111 (fixed),26/26/25/26/26/26; 155
+"Dietary composition by country, 1961 to 2022",OWID multi-component dietary energy chart (kcal/person/day); extracted component and scale unverified.,124 (varies),26/26/25/26/26/26; 155
+"Fruit consumption per capita, 1961 to 2022","FAO/OWID; kg/person/year, food supply; historic vintage not confirmed.",124 (varies),26/26/25/26/26/26; 155
+"Vegetable consumption per capita, 1961 to 2022","FAO/OWID; kg/person/year, food supply; historic vintage not confirmed.",124 (varies),26/26/25/26/26/26; 155
+Hidden Hunger Index in pre-school children,"Composite index, confirm components and scale; specific source/version and actual years unverified.",89 (fixed),26/26/25/25/26/26; 154
+Share of children receiving vitamin A supplementation,"Supplement coverage, confirm ages and dose definition (%); specific source/version and actual years unverified.",31 (fixed),26/12/25/0/26/26; 115
+Share of children who have vitamin A deficiency,"Deficiency prevalence, confirm ages and threshold (%); specific source/version and actual years unverified.",117 (fixed),26/26/25/26/26/26; 155
+Share of children who have anemia,"Anemia prevalence, confirm ages and threshold (%); specific source/version and actual years unverified.",122 (fixed),26/26/25/26/26/26; 155
+"Share of households consuming iodized salt, 2020","Household coverage, confirm salt iodine threshold (%); specific source/version and actual years unverified.",64 (fixed),26/25/25/24/26/26; 152
+"Share of people who have zinc deficiency, 2005",Verify whether modeled risk of inadequate zinc intake (%); specific source/version and actual years unverified.,126 (fixed),26/26/25/26/26/26; 155
+Share of women of reproductive age who have anemia,"Anemia prevalence, confirm ages and threshold (%); specific source/version and actual years unverified.",124 (fixed),26/26/25/26/26/26; 155
+Share of pregnant women who have vitamin A deficiency,"Deficiency prevalence, confirm threshold (%); specific source/version and actual years unverified.",117 (fixed),26/26/25/26/26/26; 155
+Share of pregnant women who have anemia,"Anemia prevalence, confirm threshold (%); specific source/version and actual years unverified.",124 (fixed),26/26/25/26/26/26; 155

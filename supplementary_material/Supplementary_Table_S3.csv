@@ -1,0 +1,123 @@
+﻿Row,Outcome,Moderator,Raw β interaction,Raw p,BH p
+557,Fruit consumption per capita,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",-0.0002728,4.38e-16,3.72e-13
+600,Vegetable consumption per capita,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",-0.0005769,7.73e-10,2.48e-07
+480,Dietary composition,Number Of Dalys,-1.122e-11,8.78e-10,2.48e-07
+382,National count: severely food insecure,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Income,67.88,4.69e-09,9.42e-07
+59,Childhood underweight,Sex Ratio,5.685e-05,5.55e-09,9.42e-07
+517,Dietary composition,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Recipient Country",-1.719e-05,6.75e-09,9.56e-07
+41,Childhood stunted,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",3.193e-06,1.12e-08,1.36e-06
+584,Vegetable consumption per capita,Youth Literacy Rate,0.1423,1.71e-08,1.82e-06
+513,Dietary composition,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Income Group",1.568e-05,5.36e-08,5.06e-06
+177,Death rate from malnutrition,Healthcare Access And Quality,-4.25e-05,1.88e-07,1.51e-05
+210,Death rate from malnutrition,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Income,5.774e-06,2.04e-07,1.51e-05
+948,Pregnant women: anemia,Current Health Expenditure (% Of GDP),2.931e-05,2.13e-07,1.51e-05
+191,Death rate from malnutrition,Multidimensional Poverty Index,0.008594,4.05e-07,2.64e-05
+61,Childhood underweight,Gini Coefficient,-0.004883,4.99e-07,3.03e-05
+465,Prevalence of severe food insecurity,Research And Development Expenditure (% Of GDP),0.0002621,5.41e-07,3.06e-05
+339,National count: moderately or severely food insecure,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Income,200.3,1.33e-06,7.06e-05
+256,Global Hunger Index,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",3.214e-05,1.71e-06,8.52e-05
+481,Dietary composition,Number Of Deaths,-3.335e-10,2.92e-06,1.38e-04
+589,Vegetable consumption per capita,Rigorous And Impartial Public Administration Index,-0.02312,6.29e-06,2.81e-04
+422,Prevalence of moderate or severe food insecurity,Research And Development Expenditure (% Of GDP),0.0002723,7.09e-06,3.01e-04
+587,Vegetable consumption per capita,Human Rights Index,-0.08021,8.57e-06,3.46e-04
+491,Dietary composition,Gini Coefficient,-0.02555,1.05e-05,4.05e-04
+212,Death rate from malnutrition,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Income Group",-3.635e-06,1.30e-05,4.78e-04
+64,Childhood underweight,GDP Per Capita,2.096e-05,1.63e-05,5.76e-04
+591,Vegetable consumption per capita,Functioning Government Index,-0.01462,2.37e-05,8.06e-04
+187,Death rate from malnutrition,Lifespan Inequality In Man,0.01362,2.66e-05,8.70e-04
+186,Death rate from malnutrition,Lifespan Inequality In Wome,0.01296,2.91e-05,8.79e-04
+184,Death rate from malnutrition,Life Expectancy At Birth,-9.082e-05,3.03e-05,8.79e-04
+215,Death rate from malnutrition,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Income",0.0005319,3.15e-05,8.79e-04
+572,Vegetable consumption per capita,Healthy Life Expectancy,0.004004,3.15e-05,8.79e-04
+766,Child anemia,Research And Development Expenditure (% Of GDP),0.0001765,3.29e-05,8.79e-04
+566,Vegetable consumption per capita,Number Of Dalys,1.046e-10,3.31e-05,8.79e-04
+214,Death rate from malnutrition,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Region",0.0003183,3.50e-05,9.00e-04
+729,Child vitamin A deficiency,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",3.475e-06,3.93e-05,9.81e-04
+270,Inequality in per capita calorie intake,Life Expectancy At Birth,5.434e-06,4.23e-05,0.00103
+524,Fruit consumption per capita,Number Of Deaths,1.921e-09,5.31e-05,0.00122
+779,Households consuming iodized salt,Healthcare Access And Quality,5.259e-05,5.32e-05,0.00122
+386,National count: severely food insecure,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Region",3096,6.04e-05,0.00134
+74,Childhood underweight,State Capacity Index,0.0004278,6.15e-05,0.00134
+514,Dietary composition,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",2.413e-05,8.45e-05,0.00179
+855,Prevalence of zinc deficiency,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Income,7.446e-07,9.59e-05,0.00199
+77,Childhood underweight,Corruption Perception Index,1.986e-05,9.99e-05,0.00202
+83,Childhood underweight,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Income Group",1.933e-06,1.19e-04,0.00231
+387,National count: severely food insecure,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Income",5372,1.20e-04,0.00231
+593,Vegetable consumption per capita,Corruption Perception Index,-0.001766,1.25e-04,0.00235
+981,Pregnant women: anemia,Research And Development Expenditure (% Of GDP),9.731e-05,1.30e-04,0.00241
+818,Households consuming iodized salt,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Recipient Country",-5.541e-06,1.38e-04,0.00248
+523,Fruit consumption per capita,Number Of Dalys,4.52e-11,1.40e-04,0.00248
+526,Fruit consumption per capita,"Population,Ages 65+",1.462e-10,1.66e-04,0.00288
+295,Inequality in per capita calorie intake,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,1.815e-05,1.77e-04,0.003
+479,Dietary composition,Out-Of-Pocked Expenditure On Health,-0.01556,2.01e-04,0.00335
+183,Death rate from malnutrition,Child Mortality Rate,0.02003,2.11e-04,0.00345
+343,National count: moderately or severely food insecure,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Region",9426,2.23e-04,0.00357
+435,Prevalence of severe food insecurity,Healthcare Access And Quality,9.691e-06,2.28e-04,0.00358
+55,Childhood underweight,Life Expectancy At Birth,3.268e-05,2.34e-04,0.00361
+502,Dietary composition,Percentage Of Territory Effectively Controlled By Government,-0.02863,2.40e-04,0.00364
+260,Inequality in per capita calorie intake,Current Health Expenditure (% Of GDP),9.493e-06,2.72e-04,0.00405
+277,Inequality in per capita calorie intake,Multidimensional Poverty Index,-0.0003875,2.90e-04,0.00424
+273,Inequality in per capita calorie intake,Lifespan Inequality In Man,-0.0007266,3.11e-04,0.00448
+561,Vegetable consumption per capita,Current Health Expenditure (% Of GDP),-0.006603,3.59e-04,0.00508
+272,Inequality in per capita calorie intake,Lifespan Inequality In Wome,-0.0006818,4.26e-04,0.00593
+476,Dietary composition,"Physicians (Per 1,000 People)",0.001153,4.56e-04,0.00624
+58,Childhood underweight,Lifespan Inequality In Man,-0.00437,5.05e-04,0.00681
+980,Pregnant women: anemia,Corruption Perception Index,5.324e-06,5.30e-04,0.00703
+977,Pregnant women: anemia,State Capacity Index,0.0001159,5.48e-04,0.00716
+811,Households consuming iodized salt,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,0.0004463,6.61e-04,0.0085
+449,Prevalence of severe food insecurity,Multidimensional Poverty Index,-0.001591,7.10e-04,0.00899
+814,Households consuming iodized salt,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Income Group",5.256e-06,7.23e-04,0.00902
+605,Hidden Hunger Index in pre-school children,"Physicians (Per 1,000 People)",0.001304,7.37e-04,0.00907
+895,Women of reproductive age: anemia,Research And Development Expenditure (% Of GDP),0.0001216,8.65e-04,0.0105
+768,Child anemia,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,8.91e-05,0.00106,0.0127
+483,Dietary composition,"Population,Ages 65+",-1.944e-11,0.00119,0.0138
+290,Inequality in per capita calorie intake,Functioning Government Index,1.714e-05,0.00119,0.0138
+787,Households consuming iodized salt,Healthy Life Expectancy,0.0001005,0.00122,0.014
+442,Prevalence of severe food insecurity,Life Expectancy At Birth,2.102e-05,0.00124,0.014
+498,Dietary composition,Youth Literacy Rate,-0.006894,0.00128,0.0143
+949,Pregnant women: anemia,"Physicians (Per 1,000 People)",6.546e-05,0.0016,0.0176
+809,Households consuming iodized salt,Research And Development Expenditure (% Of GDP),0.0007669,0.00168,0.0183
+209,Death rate from malnutrition,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,-0.0001976,0.00171,0.0183
+57,Childhood underweight,Lifespan Inequality In Wome,-0.00387,0.00181,0.0192
+76,Childhood underweight,Political Corruption Index,-0.001207,0.00184,0.0193
+643,Hidden Hunger Index in pre-school children,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Country",2.354e-05,0.00187,0.0194
+793,Households consuming iodized salt,Multidimensional Poverty Index,-0.00748,0.00195,0.0199
+444,Prevalence of severe food insecurity,Lifespan Inequality In Wome,-0.002764,0.00199,0.0201
+642,Hidden Hunger Index in pre-school children,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By Income Group",1.126e-05,0.00201,0.0201
+474,Prevalence of severe food insecurity,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Recipient Country",-9.278e-07,0.00226,0.0223
+503,Dietary composition,Rigorous And Impartial Public Administration Index,0.001271,0.00254,0.0248
+344,National count: moderately or severely food insecure,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Income",1.474e+04,0.00285,0.0275
+62,Childhood underweight,Multidimensional Poverty Index,-0.002011,0.00292,0.0276
+467,Prevalence of severe food insecurity,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,0.0001002,0.00293,0.0276
+736,Child anemia,Healthcare Access And Quality,5.24e-06,0.00308,0.0284
+68,Childhood underweight,Youth Literacy Rate,-0.0009428,0.00308,0.0284
+486,Dietary composition,Healthy Life Expectancy,-0.0002268,0.00312,0.0285
+216,Death rate from malnutrition,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Recipient Country",2.443e-06,0.00324,0.0293
+633,Hidden Hunger Index in pre-school children,State Capacity Index,0.002274,0.00344,0.0305
+406,Prevalence of moderate or severe food insecurity,Multidimensional Poverty Index,-0.001927,0.00347,0.0305
+211,Death rate from malnutrition,"Health Researchers (In Full-Time Equivalent) Per Million Inhabitants, By WHO Region",-2.246e-06,0.00348,0.0305
+706,Child vitamin A deficiency,Gini Coefficient,-0.001694,0.00358,0.031
+852,Prevalence of zinc deficiency,Research And Development Expenditure (% Of GDP),9.006e-05,0.00406,0.0345
+279,Inequality in per capita calorie intake,GDP Per Capita,1.451e-06,0.0041,0.0345
+452,Prevalence of severe food insecurity,Share Of Population With No Formal Education,-0.001069,0.00411,0.0345
+35,Childhood stunted,Research And Development Expenditure (% Of GDP),0.0001608,0.00438,0.0364
+363,National count: severely food insecure,Multidimensional Poverty Index,4.746e+04,0.00442,0.0365
+912,Pregnant women: vitamin A deficiency,Death Rate,0.04136,0.00454,0.0367
+445,Prevalence of severe food insecurity,Lifespan Inequality In Man,-0.002597,0.00455,0.0367
+749,Child anemia,Gini Coefficient,0.00125,0.0046,0.0367
+983,Pregnant women: anemia,Higher Education Institutions Offering Disciplines Related To Research For Health In 2023 By Region,4.975e-05,0.00464,0.0367
+778,Households consuming iodized salt,"Nurses And Midwives (Per 1,000 People)",0.0002254,0.00467,0.0367
+777,Households consuming iodized salt,"Physicians (Per 1,000 People)",0.0004865,0.00486,0.0378
+194,Death rate from malnutrition,Share Of Population With No Formal Education,0.003296,0.00526,0.0406
+269,Inequality in per capita calorie intake,Child Mortality Rate,-0.0009433,0.00539,0.0412
+592,Vegetable consumption per capita,Political Corruption Index,0.09706,0.00554,0.042
+447,Prevalence of severe food insecurity,Sex Gap In Life Expectancy,0.0001236,0.00563,0.0421
+276,Inequality in per capita calorie intake,Gini Coefficient,-0.0003064,0.00565,0.0421
+300,Inequality in per capita calorie intake,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Region",-1.601e-05,0.0058,0.0428
+185,Death rate from malnutrition,Healthy Life Expectancy,-6.073e-05,0.00613,0.0446
+263,Inequality in per capita calorie intake,Healthcare Access And Quality,1.737e-06,0.00624,0.0446
+399,Prevalence of moderate or severe food insecurity,Life Expectancy At Birth,2.337e-05,0.00628,0.0446
+876,Women of reproductive age: anemia,Sex Ratio,-1.001e-05,0.00629,0.0446
+567,Vegetable consumption per capita,Number Of Deaths,2.591e-09,0.00637,0.0446
+602,Vegetable consumption per capita,"Official Development Assistance (ODA) For Medical Research And Basic Health Sectors Per Capita, By Income",-0.01988,0.00641,0.0446
+962,Pregnant women: anemia,Sex Ratio,-7.543e-06,0.00641,0.0446
